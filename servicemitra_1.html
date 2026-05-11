@@ -1,0 +1,958 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ServiceMitra — Trusted Home Services Mumbai</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--brand:#FF6B35;--dark:#0F0F1A;--nav:#141420;--s:#10B981;--w:#F59E0B;--e:#EF4444;--i:#3B82F6;--p:#8B5CF6;--bg:#fff;--bg2:#F8F9FC;--bd:#E8ECF4;--t:#0D1117;--m:#4A5568;--h:#8B95A8}
+body{font-family:'DM Sans',sans-serif;font-size:14px;color:var(--t);background:var(--bg2)}
+h1,h2,h3,h4{font-family:'Syne',sans-serif}
+*::-webkit-scrollbar{width:4px;height:4px}
+*::-webkit-scrollbar-thumb{background:var(--bd);border-radius:4px}
+
+nav{background:var(--nav);height:56px;display:flex;align-items:center;justify-content:space-between;padding:0 5%;position:sticky;top:0;z-index:100}
+.nlogo{display:flex;align-items:center;gap:10px;cursor:pointer;text-decoration:none}
+.nicon{width:32px;height:32px;border-radius:8px;background:var(--brand);display:flex;align-items:center;justify-content:center;font-size:16px}
+.nbrand{color:#fff;font-size:16px;font-weight:700;font-family:'Syne',sans-serif}
+.nlinks{display:flex;align-items:center;gap:4px}
+.nl{color:rgba(255,255,255,0.55);font-size:13px;padding:6px 12px;border-radius:7px;cursor:pointer;border:none;background:none;font-family:inherit;transition:color 0.12s}
+.nl:hover{color:#fff}
+.sep{width:1px;height:18px;background:rgba(255,255,255,0.12);margin:0 5px}
+.ncta{background:var(--brand);color:#fff;font-size:13px;font-weight:600;padding:8px 18px;border-radius:8px;cursor:pointer;border:none;font-family:inherit}
+.ncta:hover{opacity:0.88}
+
+.pg{display:none}.pg.on{display:block}
+
+/* HERO */
+.hero{background:var(--dark);padding:60px 5% 52px;position:relative;overflow:hidden}
+.hbadge{display:inline-flex;align-items:center;gap:6px;background:rgba(255,107,53,0.15);border:1px solid rgba(255,107,53,0.3);border-radius:20px;padding:4px 14px;font-size:12px;color:#FF8C5A;font-weight:600;margin-bottom:18px}
+.htitle{color:#fff;font-size:42px;font-weight:800;line-height:1.15;margin-bottom:14px}
+.htitle em{color:var(--brand);font-style:normal}
+.hsub{color:rgba(255,255,255,0.6);font-size:15px;line-height:1.7;max-width:520px;margin-bottom:28px}
+.sbar{display:flex;border-radius:12px;overflow:hidden;max-width:560px;border:1px solid rgba(255,255,255,0.12);box-shadow:0 20px 60px rgba(0,0,0,0.3)}
+.sbar input{flex:1;padding:14px 18px;background:rgba(255,255,255,0.08);border:none;outline:none;font-size:14px;font-family:inherit;color:#fff}
+.sbar input::placeholder{color:rgba(255,255,255,0.35)}
+.sbar select{padding:14px 14px;background:rgba(255,255,255,0.05);border:none;border-left:1px solid rgba(255,255,255,0.1);outline:none;font-size:13px;font-family:inherit;color:rgba(255,255,255,0.65);cursor:pointer}
+.sbar select option{background:#1A1A2E}
+.sbar button{padding:14px 24px;background:var(--brand);color:#fff;border:none;font-size:14px;font-weight:600;cursor:pointer;font-family:inherit;white-space:nowrap}
+.sbar button:hover{opacity:0.88}
+
+.strip{background:var(--brand);padding:22px 5%;display:flex;justify-content:space-around;flex-wrap:wrap;gap:12px}
+.sitem{text-align:center}
+.sv{font-size:24px;font-weight:800;color:#fff;font-family:'Syne',sans-serif}
+.sl{font-size:11px;color:rgba(255,255,255,0.8);margin-top:2px}
+
+.sec{padding:52px 5%}
+.sec2{padding:52px 5%;background:var(--bg2)}
+.sh{text-align:center;margin-bottom:36px}
+.sh h2{font-size:32px;font-weight:800;color:var(--t);margin-bottom:6px}
+.sh p{font-size:14px;color:var(--m)}
+
+.cgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:14px}
+.ccard{background:var(--bg);border:1px solid var(--bd);border-radius:14px;padding:20px 14px;text-align:center;cursor:pointer;transition:all 0.18s}
+.ccard:hover{border-color:var(--brand);transform:translateY(-3px);box-shadow:0 8px 24px rgba(255,107,53,0.12)}
+.cicon{font-size:32px;margin-bottom:10px}
+.cname{font-size:13px;font-weight:600;color:var(--t)}
+.ccnt{font-size:11px;color:var(--m);margin-top:3px}
+
+.egrid{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:center;max-width:900px;margin:0 auto}
+.etitle{font-size:32px;font-weight:800;color:var(--t);margin-bottom:12px;line-height:1.25}
+.esub{font-size:14px;color:var(--m);line-height:1.7;margin-bottom:20px}
+.efeat{display:flex;align-items:center;gap:12px;margin-bottom:12px}
+.edot{width:24px;height:24px;border-radius:50%;background:rgba(255,107,53,0.12);display:flex;align-items:center;justify-content:center;flex-shrink:0;font-size:11px;font-weight:700;color:var(--brand)}
+.bcards{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.bcard{background:var(--bg);border:1px solid var(--bd);border-radius:10px;padding:14px;border-top:3px solid}
+.bn{font-size:13px;font-weight:600;color:var(--t);margin-bottom:3px}
+.bs{font-size:11px;color:var(--m)}
+.brate{font-size:12px;font-weight:600;color:var(--s);margin-top:5px}
+
+.rgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:16px}
+.rcard{background:var(--bg);border:1px solid var(--bd);border-radius:14px;padding:18px}
+.rstars{color:var(--w);font-size:14px;margin-bottom:8px}
+.rtext{font-size:13px;color:var(--m);line-height:1.6;margin-bottom:12px}
+.rauth{display:flex;align-items:center;gap:10px}
+.rav{width:32px;height:32px;border-radius:50%;display:flex;align-items:center;justify-content:center;color:#fff;font-size:11px;font-weight:700;flex-shrink:0}
+.rname{font-size:13px;font-weight:600;color:var(--t)}
+.rarea{font-size:11px;color:var(--m)}
+
+.ctasec{background:var(--dark);padding:60px 5%;text-align:center}
+.ctasec h2{color:#fff;font-size:36px;font-weight:800;margin-bottom:10px;font-family:'Syne',sans-serif}
+.ctasec p{color:rgba(255,255,255,0.6);font-size:14px;margin-bottom:30px}
+.ctabtns{display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
+.ctap{background:var(--brand);color:#fff;font-size:15px;font-weight:600;padding:14px 32px;border-radius:10px;cursor:pointer;border:none;font-family:inherit;box-shadow:0 8px 24px rgba(255,107,53,0.35)}
+.ctas{background:rgba(255,255,255,0.1);color:#fff;font-size:15px;padding:14px 32px;border-radius:10px;cursor:pointer;border:1px solid rgba(255,255,255,0.2);font-family:inherit}
+
+footer{background:#08080F;padding:24px 5%;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:14px}
+.fb{color:#fff;font-size:15px;font-weight:700;font-family:'Syne',sans-serif}
+.fc{color:#3A3A4E;font-size:11px;margin-top:3px}
+.flinks{display:flex;gap:16px}
+.fl{color:#3A3A4E;font-size:11px;cursor:pointer}.fl:hover{color:rgba(255,255,255,0.4)}
+.fct{color:#3A3A4E;font-size:11px;line-height:1.8}
+
+/* SERVICES PAGE */
+.filter-bar{background:var(--dark);padding:18px 5% 14px}
+.chips{display:flex;gap:7px;flex-wrap:wrap;margin-top:12px}
+.chip{padding:6px 14px;border-radius:20px;border:1px solid rgba(255,255,255,0.15);font-size:12px;color:rgba(255,255,255,0.6);cursor:pointer;transition:all 0.12s;background:rgba(255,255,255,0.04)}
+.chip.on{border-color:var(--brand);background:rgba(255,107,53,0.15);color:#FF8C5A;font-weight:600}
+.sgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:14px;padding:24px 5%}
+.svcard{background:var(--bg);border:1px solid var(--bd);border-radius:14px;padding:16px;cursor:pointer;transition:all 0.18s}
+.svcard:hover{border-color:var(--brand);transform:translateY(-2px);box-shadow:0 6px 20px rgba(255,107,53,0.1)}
+
+/* DASHBOARD */
+.dash{display:none;min-height:600px}.dash.on{display:flex}
+.sb{width:220px;background:var(--dark);flex-shrink:0;display:flex;flex-direction:column;min-height:600px}
+.sblogo{padding:16px 14px 14px;border-bottom:1px solid rgba(255,255,255,0.08);display:flex;align-items:center;gap:10px}
+.sbnav{flex:1;padding:10px 8px;overflow-y:auto}
+.sbsec{font-size:9px;font-weight:700;color:rgba(255,255,255,0.22);text-transform:uppercase;letter-spacing:1.2px;padding:9px 10px 4px}
+.sbi{display:flex;align-items:center;gap:9px;padding:9px 10px;border-radius:8px;margin-bottom:2px;color:rgba(255,255,255,0.45);font-size:13px;cursor:pointer;border:none;background:none;width:100%;text-align:left;font-family:inherit;transition:all 0.12s}
+.sbi:hover{background:rgba(255,255,255,0.07);color:#fff}
+.sbi.on{color:#fff}
+.sbu{padding:12px 14px;border-top:1px solid rgba(255,255,255,0.08);display:flex;align-items:center;gap:10px}
+.mc{flex:1;display:flex;flex-direction:column;min-width:0;background:var(--bg2)}
+.tb{background:var(--bg);border-bottom:1px solid var(--bd);height:52px;display:flex;align-items:center;justify-content:space-between;padding:0 20px;flex-shrink:0;box-shadow:0 1px 3px rgba(0,0,0,0.04)}
+.tbt{font-size:16px;font-weight:700;color:var(--t);font-family:'Syne',sans-serif}
+.rsw{display:flex;gap:3px;padding:3px;background:var(--bg2);border-radius:8px;border:1px solid var(--bd)}
+.rb{padding:5px 12px;border-radius:6px;font-size:12px;border:none;cursor:pointer;background:none;color:var(--m);font-family:inherit;transition:all 0.12s;font-weight:500}
+.rb.on{background:var(--bg);color:var(--t);box-shadow:0 1px 3px rgba(0,0,0,0.06)}
+.ca{flex:1;overflow-y:auto;padding:20px}
+
+.g4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-bottom:14px}
+.g3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-bottom:14px}
+.g2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-bottom:14px}
+.card{background:var(--bg);border:1px solid var(--bd);border-radius:12px;padding:14px;box-shadow:0 1px 3px rgba(0,0,0,0.04)}
+.sc{background:var(--bg2);border-radius:10px;padding:12px 14px}
+.scl{font-size:11px;color:var(--m);margin-bottom:3px}
+.scv{font-size:22px;font-weight:700;color:var(--t);font-family:'Syne',sans-serif}
+.scd{font-size:11px;margin-top:3px}
+.sechd{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}
+.sechd h3{font-size:14px;font-weight:700;color:var(--t);font-family:'Syne',sans-serif}
+.sa{font-size:11px;color:var(--brand);cursor:pointer;border:none;background:none;font-family:inherit;font-weight:600}
+.bdg{display:inline-flex;align-items:center;padding:3px 9px;border-radius:20px;font-size:11px;font-weight:600}
+.bdbr{background:rgba(255,107,53,0.1);color:#993C1D}
+.bds{background:rgba(16,185,129,0.1);color:#085041}
+.bdw{background:rgba(245,158,11,0.1);color:#633806}
+.bde{background:rgba(239,68,68,0.1);color:#791F1F}
+.bdi{background:rgba(59,130,246,0.1);color:#0C447C}
+.bdg2{background:var(--bg2);color:var(--m)}
+.row{display:flex;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid var(--bd)}
+.row:last-child{border-bottom:none;padding-bottom:0}
+.bchart{display:flex;align-items:flex-end;gap:6px;height:80px}
+.bw{flex:1;display:flex;flex-direction:column;align-items:center;gap:4px}
+.bar{width:100%;border-radius:3px 3px 0 0;transition:height 0.4s;min-height:3px}
+.bl{font-size:10px;color:var(--m)}
+.steprow{display:flex;margin-bottom:24px}
+.sn{flex:1;display:flex;flex-direction:column;align-items:center;position:relative}
+.sc2{width:32px;height:32px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;position:relative;z-index:1;border:2px solid var(--bd);background:var(--bg);color:var(--m);transition:all 0.3s}
+.sc2.act{border-color:var(--brand);color:var(--brand);background:rgba(255,107,53,0.08)}
+.sc2.done{border-color:var(--s);background:var(--s);color:#fff}
+.sl2{font-size:10px;color:var(--m);margin-top:6px;font-weight:500}.sl2.act{color:var(--brand)}.sl2.done{color:var(--s)}
+.sline{position:absolute;top:16px;left:50%;right:-50%;height:2px;background:var(--bd);z-index:0}.sline.done{background:var(--s)}
+.sn:last-child .sline{display:none}
+.vc{border:1px solid var(--bd);border-radius:10px;padding:12px;cursor:pointer;transition:all 0.15s;margin-bottom:8px}
+.vc:hover,.vc.sel{border-color:var(--brand);background:rgba(255,107,53,0.03);box-shadow:0 0 0 3px rgba(255,107,53,0.1)}
+.sg{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-bottom:14px}
+.slot{padding:8px 5px;border-radius:7px;border:1px solid var(--bd);font-size:11px;text-align:center;cursor:pointer;color:var(--m);transition:all 0.12s}
+.slot.on{border-color:var(--brand);background:rgba(255,107,53,0.08);color:var(--brand);font-weight:600}
+.po{display:flex;align-items:center;gap:10px;padding:10px 13px;border-radius:9px;border:1px solid var(--bd);margin-bottom:7px;cursor:pointer;transition:all 0.12s}
+.po.on{border-color:var(--brand);background:rgba(255,107,53,0.04)}
+.pr{width:17px;height:17px;border-radius:50%;border:2px solid var(--bd);margin-left:auto;flex-shrink:0;transition:all 0.15s}
+.pr.on{border:5px solid var(--brand)}
+.wbg{background:var(--dark);border-radius:12px;padding:18px;color:#fff;margin-bottom:12px}
+.tg{width:36px;height:20px;border-radius:10px;position:relative;cursor:pointer;transition:background 0.2s;flex-shrink:0}
+.tk{width:14px;height:14px;border-radius:50%;background:#fff;position:absolute;top:3px;transition:left 0.2s;box-shadow:0 1px 3px rgba(0,0,0,0.2)}
+.mb{background:var(--brand);color:#fff;border:none;border-radius:8px;padding:8px 16px;font-size:12px;font-weight:600;cursor:pointer;font-family:inherit;transition:opacity 0.15s}
+.mb:hover{opacity:0.88}
+.gb{background:none;border:1px solid var(--bd);border-radius:8px;padding:7px 14px;font-size:12px;cursor:pointer;font-family:inherit;color:var(--m)}
+.gb:hover{background:var(--bg2)}
+.sb2{background:var(--s);color:#fff;border:none;border-radius:8px;padding:7px 14px;font-size:12px;font-weight:600;cursor:pointer;font-family:inherit}
+.db{background:var(--e);color:#fff;border:none;border-radius:8px;padding:7px 14px;font-size:12px;cursor:pointer;font-family:inherit}
+.pg3{height:5px;background:var(--bg2);border-radius:3px;overflow:hidden;margin-top:4px}
+.pgf{height:100%;border-radius:3px}
+.dt{padding:7px 12px;border-radius:8px;border:1px solid var(--bd);font-size:11px;cursor:pointer;color:var(--m);transition:all 0.12s;background:var(--bg)}
+.dt.on{border-color:var(--brand);background:rgba(255,107,53,0.08);color:var(--brand);font-weight:600}
+.av{width:28px;height:28px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:600;flex-shrink:0}
+
+@media(max-width:768px){
+  .sb{display:none}
+  .htitle{font-size:28px}
+  .egrid{grid-template-columns:1fr}
+  .g4{grid-template-columns:1fr 1fr}
+  .nlinks .nl{display:none}
+}
+</style>
+</head>
+<body>
+
+<nav>
+  <a class="nlogo" onclick="go('home')">
+    <div class="nicon">⬡</div>
+    <span class="nbrand">ServiceMitra</span>
+  </a>
+  <div class="nlinks">
+    <button class="nl" onclick="go('home')">Home</button>
+    <button class="nl" onclick="go('services')">Services</button>
+    <div class="sep"></div>
+    <button class="nl" onclick="dash('customer')">Customer</button>
+    <button class="nl" onclick="dash('vendor')">Vendor</button>
+    <button class="nl" onclick="dash('admin')">Admin</button>
+    <div class="sep"></div>
+    <button class="ncta" onclick="dash('customer')">Book Now</button>
+  </div>
+</nav>
+
+<!-- HOME PAGE -->
+<div id="pg-home" class="pg on">
+  <div class="hero">
+    <div class="hbadge">⭐ Mumbai's #1 home service platform</div>
+    <h1 class="htitle">Professional services,<br><em>delivered to your door</em></h1>
+    <p class="hsub">Book verified professionals for AC repair, plumbing, cleaning, beauty & 50+ more — low fees, no hidden charges, flexible EMI.</p>
+    <div class="sbar">
+      <input placeholder="What service do you need?" />
+      <select><option>Andheri</option><option>Bandra</option><option>Juhu</option><option>Powai</option><option>Thane</option></select>
+      <button onclick="go('services')">Search →</button>
+    </div>
+  </div>
+  <div class="strip">
+    <div class="sitem"><div class="sv">4,800+</div><div class="sl">Happy customers</div></div>
+    <div class="sitem"><div class="sv">118+</div><div class="sl">Verified vendors</div></div>
+    <div class="sitem"><div class="sv">96%</div><div class="sl">Completion rate</div></div>
+    <div class="sitem"><div class="sv">4.8★</div><div class="sl">Average rating</div></div>
+    <div class="sitem"><div class="sv">₹0</div><div class="sl">Hidden charges</div></div>
+  </div>
+  <div class="sec">
+    <div class="sh"><h2>All Services</h2><p>50+ services · All Mumbai areas · Instant booking · Same-day availability</p></div>
+    <div class="cgrid" id="hcats"></div>
+  </div>
+  <div class="sec2">
+    <div class="egrid">
+      <div>
+        <div style="display:inline-block;background:rgba(255,107,53,0.1);border-radius:6px;padding:3px 12px;font-size:12px;color:var(--brand);font-weight:600;margin-bottom:14px">Flexible Payments</div>
+        <div class="etitle">Pay in easy EMI.<br>Zero interest.</div>
+        <p class="esub">Split ₹2,000+ orders across 3–12 months at 0% interest with HDFC, ICICI, SBI, and more.</p>
+        <div class="efeat"><div class="edot">₹</div><span style="font-size:13px;color:var(--m)">Minimum order ₹2,000</span></div>
+        <div class="efeat"><div class="edot">0%</div><span style="font-size:13px;color:var(--m)">Interest on select plans</span></div>
+        <div class="efeat"><div class="edot">12</div><span style="font-size:13px;color:var(--m)">Months maximum tenure</span></div>
+        <button class="mb" style="margin-top:18px;padding:12px 24px;font-size:14px" onclick="dash('customer')">Book with EMI →</button>
+      </div>
+      <div class="bcards">
+        <div class="bcard" style="border-top-color:#EF4444"><div class="bn">HDFC Bank</div><div class="bs">3–24 months</div><div class="brate">No-cost EMI</div></div>
+        <div class="bcard" style="border-top-color:#F97316"><div class="bn">ICICI Bank</div><div class="bs">3–18 months</div><div class="brate">No-cost EMI</div></div>
+        <div class="bcard" style="border-top-color:#3B82F6"><div class="bn">SBI</div><div class="bs">3–12 months</div><div class="brate">Low interest</div></div>
+        <div class="bcard" style="border-top-color:#10B981"><div class="bn">Axis Bank</div><div class="bs">3–12 months</div><div class="brate">No-cost EMI</div></div>
+      </div>
+    </div>
+  </div>
+  <div class="sec">
+    <div class="sh"><h2>Loved by Mumbai</h2><p>4.8 stars average from 2,400+ verified reviews</p></div>
+    <div class="rgrid">
+      <div class="rcard"><div class="rstars">★★★★★</div><p class="rtext">"AC repaired in 45 minutes. Professional, affordable, and the EMI option made it stress-free. ServiceMitra is my go-to!"</p><div class="rauth"><div class="rav" style="background:var(--brand)">PS</div><div><div class="rname">Priya Sharma</div><div class="rarea">Andheri West</div></div></div></div>
+      <div class="rcard"><div class="rstars">★★★★★</div><p class="rtext">"Cleaning team was thorough and punctual. Booked via no-cost EMI — zero interest. Absolutely brilliant service!"</p><div class="rauth"><div class="rav" style="background:var(--i)">RM</div><div><div class="rname">Rahul Mehta</div><div class="rarea">Bandra West</div></div></div></div>
+      <div class="rcard"><div class="rstars">★★★★★</div><p class="rtext">"Home painting done in 2 days. Great finish and very reasonable price. Will recommend to everyone I know."</p><div class="rauth"><div class="rav" style="background:var(--s)">SR</div><div><div class="rname">Sunita Roy</div><div class="rarea">Powai</div></div></div></div>
+    </div>
+  </div>
+  <div class="ctasec">
+    <h2>Ready to get started?</h2>
+    <p>Join 4,800+ happy customers across Mumbai</p>
+    <div class="ctabtns">
+      <button class="ctap" onclick="dash('customer')">Book a Service</button>
+      <button class="ctas" onclick="dash('vendor')">Become a Vendor</button>
+    </div>
+  </div>
+  <footer>
+    <div><div class="fb">ServiceMitra</div><div class="fc">© 2025 ServiceMitra. All rights reserved.</div></div>
+    <div class="flinks"><span class="fl">Privacy Policy</span><span class="fl">Terms of Service</span><span class="fl">Refund Policy</span><span class="fl">Contact Us</span></div>
+    <div class="fct"><div>Service1Mitra@gmail.com</div><div>+91 9762820556</div><div>24/7 Support</div></div>
+  </footer>
+</div>
+
+<!-- SERVICES PAGE -->
+<div id="pg-services" class="pg">
+  <div class="filter-bar">
+    <div style="display:flex;gap:12px;align-items:center">
+      <div style="flex:1;display:flex;background:rgba(255,255,255,0.08);border-radius:9px;overflow:hidden;border:1px solid rgba(255,255,255,0.12);max-width:500px">
+        <input id="svq" placeholder="Search services..." style="flex:1;padding:11px 15px;background:transparent;border:none;outline:none;font-size:13px;font-family:inherit;color:#fff" oninput="filterSvcs()">
+        <div style="padding:0 14px;display:flex;align-items:center;color:rgba(255,255,255,0.4)">🔍</div>
+      </div>
+      <select style="padding:11px 14px;background:rgba(255,255,255,0.08);border:1px solid rgba(255,255,255,0.15);border-radius:9px;color:rgba(255,255,255,0.75);font-size:13px;font-family:inherit;outline:none;cursor:pointer">
+        <option style="background:#1A1A2E">All Mumbai</option>
+        <option style="background:#1A1A2E">Andheri</option>
+        <option style="background:#1A1A2E">Bandra</option>
+        <option style="background:#1A1A2E">Juhu</option>
+        <option style="background:#1A1A2E">Powai</option>
+      </select>
+    </div>
+    <div class="chips" id="catfilter"></div>
+  </div>
+  <div style="padding:8px 5%;background:var(--bg2)">
+    <p style="font-size:12px;color:var(--m);padding:12px 0" id="svcount">14 services found</p>
+    <div id="svgrid" class="sgrid" style="padding:0;margin-bottom:24px"></div>
+  </div>
+  <footer>
+    <div><div class="fb">ServiceMitra</div><div class="fc">© 2025 All rights reserved.</div></div>
+    <div class="flinks"><span class="fl" onclick="go('home')">← Back to Home</span><span class="fl">Contact</span></div>
+    <div class="fct">Service1Mitra@gmail.com</div>
+  </footer>
+</div>
+
+<!-- DASHBOARD -->
+<div id="pg-dash" class="pg">
+  <div class="dash on" id="dshmain">
+    <div class="sb" id="sidebar"></div>
+    <div class="mc">
+      <div class="tb">
+        <span class="tbt" id="pgtitle">Dashboard</span>
+        <div style="display:flex;align-items:center;gap:12px">
+          <div class="rsw" id="rolsw"></div>
+          <span style="font-size:20px;cursor:pointer" title="Notifications">🔔</span>
+        </div>
+      </div>
+      <div class="ca" id="dashcont"></div>
+    </div>
+  </div>
+</div>
+
+<script>
+const CATS=[
+  {e:'❄️',n:'AC Repair',c:48,k:'ac'},{e:'🔧',n:'Plumbing',c:62,k:'pl'},{e:'⚡',n:'Electrical',c:54,k:'el'},
+  {e:'🧹',n:'Cleaning',c:38,k:'cl'},{e:'🚗',n:'Car Wash',c:29,k:'cw'},{e:'💇',n:'Salon',c:31,k:'sa'},
+  {e:'🎨',n:'Painting',c:22,k:'pa'},{e:'🐛',n:'Pest Control',c:18,k:'pe'},{e:'📦',n:'Packers',c:15,k:'pk'},{e:'🧘',n:'Yoga',c:24,k:'yo'},
+];
+const SVCS=[
+  {n:'AC Service (1 Ton)',k:'ac',e:'❄️',p:599,d:'60 min',r:4.9,v:48},
+  {n:'AC Gas Refill',k:'ac',e:'❄️',p:1299,d:'90 min',r:4.8,v:31},
+  {n:'AC Installation',k:'ac',e:'❄️',p:2499,d:'2 hrs',r:4.7,v:22},
+  {n:'Home Cleaning (1BHK)',k:'cl',e:'🧹',p:799,d:'2 hrs',r:4.8,v:38},
+  {n:'Home Cleaning (2BHK)',k:'cl',e:'🧹',p:1199,d:'3 hrs',r:4.7,v:38},
+  {n:'Pipe Repair',k:'pl',e:'🔧',p:299,d:'60 min',r:4.7,v:62},
+  {n:'Tap / Faucet Fix',k:'pl',e:'🔧',p:199,d:'45 min',r:4.6,v:62},
+  {n:'Fan Installation',k:'el',e:'⚡',p:249,d:'45 min',r:4.7,v:54},
+  {n:'Switchboard Repair',k:'el',e:'⚡',p:299,d:'60 min',r:4.6,v:54},
+  {n:'Basic Car Wash',k:'cw',e:'🚗',p:499,d:'60 min',r:4.7,v:29},
+  {n:'Full Car Detailing',k:'cw',e:'🚗',p:2499,d:'3 hrs',r:4.8,v:18},
+  {n:'Hair Cut & Styling',k:'sa',e:'💇',p:299,d:'60 min',r:4.9,v:31},
+  {n:'Pest Control (1BHK)',k:'pe',e:'🐛',p:699,d:'90 min',r:4.7,v:18},
+  {n:'Interior Painting',k:'pa',e:'🎨',p:8999,d:'2 days',r:4.8,v:22},
+];
+
+let curPg='home',role='customer',dpg='home';
+let bstep=0,selV='',selD='',selSl='',payM='online',bdone=false;
+let activeCat='all';
+const togs={emi:true,bnpl:true,rev:true,promo:false,auto:false};
+
+const R={
+  customer:{col:'#FF6B35',user:'Rahul Sharma',ini:'RS',lbl:'Customer',
+    nav:[{s:'Main',i:[{ic:'📊',l:'Dashboard',k:'home'},{ic:'📋',l:'Bookings',k:'bk'},{ic:'💳',l:'Payments',k:'pay'},{ic:'🔔',l:'Notifications',k:'not'}]},{s:'Account',i:[{ic:'👤',l:'Profile',k:'pro'},{ic:'⚙️',l:'Settings',k:'set'}]}]},
+  vendor:{col:'#10B981',user:'Amit Shah',ini:'AS',lbl:'Vendor',
+    nav:[{s:'Main',i:[{ic:'📊',l:'Dashboard',k:'home'},{ic:'📋',l:'Bookings',k:'bk'},{ic:'📈',l:'Earnings',k:'earn'},{ic:'💰',l:'Wallet',k:'wal'}]},{s:'Manage',i:[{ic:'📅',l:'Availability',k:'av'},{ic:'🛡️',l:'Profile & KYC',k:'kyc'}]}]},
+  admin:{col:'#6366F1',user:'Admin',ini:'AD',lbl:'Admin',
+    nav:[{s:'Overview',i:[{ic:'📊',l:'Dashboard',k:'home'},{ic:'📉',l:'Analytics',k:'ana'}]},{s:'Manage',i:[{ic:'📋',l:'Bookings',k:'bk'},{ic:'🏪',l:'Vendors',k:'vnd'},{ic:'🛡️',l:'KYC Queue',k:'kyc'}]},{s:'Platform',i:[{ic:'💰',l:'Commission',k:'com'},{ic:'🔐',l:'Security',k:'sec'},{ic:'⚙️',l:'Settings',k:'set'}]}]},
+};
+const TITLES={home:'Dashboard',bk:'Bookings',pay:'Payments',not:'Notifications',pro:'Profile',set:'Settings',earn:'Earnings',wal:'Wallet',av:'Availability',kyc:'KYC Review',ana:'Analytics',vnd:'Vendor Management',com:'Commission',sec:'Security','nb':'New Booking'};
+const SM={pending:['Pending','w'],accepted:['Accepted','i'],in_progress:['In Progress','br'],completed:['Completed','s'],cancelled:['Cancelled','e'],approved:['Approved','s'],pending_kyc:['KYC Pending','w'],suspended:['Suspended','e']};
+
+const $=s=>document.querySelector(s);
+function el(t,a,k){
+  const e=document.createElement(t);
+  if(a)Object.entries(a).forEach(([p,v])=>{if(p==='cls')e.className=v;else if(p.startsWith('on'))e[p]=v;else e.setAttribute(p,v);});
+  if(k)k.forEach(c=>c&&(typeof c==='string'?e.append(c):e.appendChild(c)));
+  return e;
+}
+function go(p){
+  curPg=p;
+  document.querySelectorAll('.pg').forEach(x=>x.classList.remove('on'));
+  document.getElementById('pg-'+p).classList.add('on');
+  window.scrollTo(0,0);
+  if(p==='services')buildSvcPage();
+}
+function dash(r){role=r;dpg='home';bstep=0;bdone=false;selV=selD=selSl='';payM='online';go('dash');renderDash();}
+
+function bdg(t,v='2'){const b=el('span',{cls:'bdg bd'+v});b.textContent=t;return b;}
+function sbdg(s){const[l,v]=SM[s]??[s,'2'];return bdg(l,v);}
+function mkbtn(t,cls,fn){const b=el('button',{cls,onclick:fn||null});b.textContent=t;return b;}
+function scard(lbl,val,delta,up=true){
+  const d=el('div',{cls:'sc'});
+  d.innerHTML=`<div class="scl">${lbl}</div><div class="scv">${val}</div>${delta?`<div class="scd" style="color:${up?'var(--s)':'var(--e)'}">${up?'↑ ':'↓ '}${delta}</div>`:''}`;
+  return d;
+}
+function card(kids,pad){const c=el('div',{cls:'card',style:`padding:${pad||'14px'}`});if(kids)kids.forEach(k=>k&&c.appendChild(k));return c;}
+function secHd(t,fn){
+  const d=el('div',{cls:'sechd'});
+  const h=el('h3');h.textContent=t;d.appendChild(h);
+  if(fn){const b=el('button',{cls:'sa',onclick:fn});b.textContent='View all';d.appendChild(b);}
+  return d;
+}
+function brow(kids){const r=el('div',{cls:'row'});kids.forEach(k=>k&&r.appendChild(k));return r;}
+function bchart(data){
+  const mx=Math.max(...data.map(d=>d.v),1);
+  const w=el('div',{cls:'bchart'});
+  data.forEach(d=>{
+    const pct=Math.round((d.v/mx)*68);
+    const wr=el('div',{cls:'bw'});
+    wr.append(el('div',{cls:'bar',style:`height:${Math.max(pct,3)}px;background:${d.c||'#FF6B35'}`}),Object.assign(el('div',{cls:'bl'}),{textContent:d.l}));
+    w.appendChild(wr);
+  });
+  return w;
+}
+function togRow(l,d,k){
+  const r=el('div',{style:'display:flex;align-items:center;justify-content:space-between;padding:10px 0;border-bottom:1px solid var(--bd)'});
+  const info=el('div');
+  info.innerHTML=`<div style="font-size:13px;font-weight:600;color:var(--t)">${l}</div><div style="font-size:11px;color:var(--m);margin-top:2px">${d}</div>`;
+  const tg=el('div',{cls:'tg',style:`background:${togs[k]?'var(--brand)':'var(--bd)'}`,onclick:function(){togs[k]=!togs[k];this.style.background=togs[k]?'var(--brand)':'var(--bd)';this.querySelector('.tk').style.left=togs[k]?'19px':'3px';}});
+  tg.appendChild(el('div',{cls:'tk',style:`left:${togs[k]?'19px':'3px'}`}));
+  r.append(info,tg);return r;
+}
+
+function renderDash(){
+  renderSB();renderRoleSw();
+  $('#pgtitle').textContent=TITLES[dpg]||dpg;
+  const c=$('#dashcont');c.innerHTML='';
+  const nodes=getNodes();
+  if(nodes)nodes.forEach(n=>n&&c.appendChild(n));
+}
+function renderSB(){
+  const sb=$('#sidebar');sb.innerHTML='';
+  const cfg=R[role];
+  const logo=el('div',{cls:'sblogo'});
+  const ic=el('div',{style:`width:28px;height:28px;border-radius:7px;background:${cfg.col};display:flex;align-items:center;justify-content:center;font-size:14px`});ic.textContent='⬡';
+  const lb=el('div');lb.innerHTML=`<div style="color:#fff;font-size:14px;font-weight:700;font-family:'Syne',sans-serif">ServiceMitra</div><div style="color:rgba(255,255,255,0.3);font-size:10px;text-transform:uppercase;letter-spacing:1px">${cfg.lbl}</div>`;
+  logo.append(ic,lb);
+  const nav=el('div',{cls:'sbnav'});
+  cfg.nav.forEach(g=>{
+    const s=el('div',{cls:'sbsec'});s.textContent=g.s;nav.appendChild(s);
+    g.i.forEach(item=>{
+      const b=el('button',{cls:'sbi'+(dpg===item.k?' on':''),onclick:()=>{dpg=item.k;bstep=0;bdone=false;selV=selD=selSl='';payM='online';renderDash();}});
+      if(dpg===item.k)b.style.background=cfg.col;
+      b.innerHTML=`<span style="font-size:15px">${item.ic}</span>${item.l}`;
+      nav.appendChild(b);
+    });
+  });
+  const usr=el('div',{cls:'sbu'});
+  const av=el('div',{cls:'av',style:`background:${cfg.col};color:#fff`});av.textContent=cfg.ini;
+  const info=el('div',{style:'flex:1;min-width:0'});
+  info.innerHTML=`<div style="color:#fff;font-size:12px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${cfg.user}</div><div style="color:rgba(255,255,255,0.3);font-size:10px">${cfg.lbl}</div>`;
+  usr.append(av,info);sb.append(logo,nav,usr);
+}
+function renderRoleSw(){
+  const rs=$('#rolsw');rs.innerHTML='';
+  ['customer','vendor','admin'].forEach(r=>{
+    const b=el('button',{cls:'rb'+(role===r?' on':''),onclick:()=>{role=r;dpg='home';bstep=0;bdone=false;renderDash();}});
+    b.textContent=r.charAt(0).toUpperCase()+r.slice(1);rs.appendChild(b);
+  });
+}
+
+function getNodes(){
+  if(role==='customer'){
+    if(dpg==='home')return cHome();if(dpg==='bk')return cBks();if(dpg==='nb')return newBk();
+    if(dpg==='pay')return cPay();if(dpg==='not')return cNot();if(dpg==='pro')return cPro();if(dpg==='set')return cSet();
+  }
+  if(role==='vendor'){
+    if(dpg==='home')return vHome();if(dpg==='bk')return vBks();if(dpg==='earn')return vEarn();
+    if(dpg==='wal')return vWal();if(dpg==='av')return vAv();if(dpg==='kyc')return vKyc();
+  }
+  if(role==='admin'){
+    if(dpg==='home')return aHome();if(dpg==='bk')return aBks();if(dpg==='vnd')return aVnd();
+    if(dpg==='ana')return aAna();if(dpg==='com')return aCom();if(dpg==='sec')return aSec();
+    if(dpg==='set')return aSet();if(dpg==='kyc')return aKyc();
+  }
+  return generic();
+}
+
+function cHome(){
+  const cats=[{e:'❄️',l:'AC'},{e:'🔧',l:'Plumb'},{e:'⚡',l:'Elec'},{e:'🧹',l:'Clean'},{e:'🚗',l:'Car'},{e:'💇',l:'Salon'},{e:'🎨',l:'Paint'},{e:'📦',l:'More'}];
+  const bks=[{svc:'AC Service (1T)',v:'CoolAir',d:'Today 3PM',s:'in_progress',a:599},{svc:'Home Cleaning',v:'Sparkle',d:'Yesterday',s:'completed',a:1199},{svc:'Plumbing Repair',v:'Kumar',d:'May 8',s:'completed',a:299},{svc:'Fan Installation',v:'Patil',d:'May 6',s:'cancelled',a:299}];
+  const g4=el('div',{cls:'g4'});
+  [scard('Total Bookings','12','3 this month'),scard('Completed','10','83% rate'),scard('Total Spent','₹8,450','₹1,200 this month'),scard('EMI Savings','₹320','on 2 orders')].forEach(x=>g4.appendChild(x));
+  const g2=el('div',{cls:'g2',style:'grid-template-columns:2fr 1fr'});
+  const cc=card([secHd('Book a Service')]);
+  const cg=el('div',{style:'display:grid;grid-template-columns:repeat(4,1fr);gap:8px'});
+  cats.forEach(c=>{
+    const ci=el('div',{style:'text-align:center;padding:10px 5px;border-radius:9px;cursor:pointer;font-size:12px;color:var(--m);border:1px solid transparent;transition:all 0.12s',onmouseover:function(){this.style.background='var(--bg2)';this.style.borderColor='var(--bd)'},onmouseout:function(){this.style.background='';this.style.borderColor='transparent'},onclick:()=>{dpg='nb';renderDash();}});
+    ci.innerHTML=`<div style="font-size:24px;margin-bottom:5px">${c.e}</div>${c.l}`;cg.appendChild(ci);
+  });
+  cc.appendChild(cg);g2.appendChild(cc);
+  const promo=el('div',{style:'background:var(--brand);border-radius:12px;padding:18px;display:flex;flex-direction:column'});
+  promo.innerHTML=`<div style="color:rgba(255,255,255,0.65);font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:1px;margin-bottom:6px">Limited Offer</div><div style="color:#fff;font-size:14px;font-weight:700;line-height:1.4;margin-bottom:7px;font-family:'Syne',sans-serif">No-cost EMI on orders ₹2,000+</div><div style="color:rgba(255,255,255,0.75);font-size:11px;margin-bottom:14px">3–12 months · 0% interest</div>`;
+  const pb=el('button',{style:'background:#fff;color:var(--brand);border:none;border-radius:8px;padding:8px 16px;font-size:12px;font-weight:700;cursor:pointer;font-family:inherit;width:fit-content',onclick:()=>{dpg='nb';renderDash();}});pb.textContent='Book Now →';promo.appendChild(pb);g2.appendChild(promo);
+  const bc=card([secHd('Recent Bookings',()=>{dpg='bk';renderDash();})]);
+  bks.forEach(bk=>{
+    const av=el('div',{style:'width:32px;height:32px;border-radius:8px;background:var(--brand);display:flex;align-items:center;justify-content:center;color:#fff;font-size:12px;font-weight:700;flex-shrink:0'});av.textContent=bk.v[0];
+    const inf=el('div',{style:'flex:1'});inf.innerHTML=`<div style="font-size:13px;font-weight:600;color:var(--t)">${bk.svc}</div><div style="font-size:11px;color:var(--m)">${bk.v} · ${bk.d}</div>`;
+    const amt=el('div',{style:'font-size:13px;font-weight:600;color:var(--t)'});amt.textContent='₹'+bk.a;
+    bc.appendChild(brow([av,inf,sbdg(bk.s),amt]));
+  });
+  return [g4,g2,bc];
+}
+
+function cBks(){
+  const bks=[{id:'BK-001',svc:'AC Service (1T)',v:'CoolAir',d:'May 11',s:'in_progress',a:599,m:'💳'},{id:'BK-002',svc:'Home Cleaning',v:'Sparkle',d:'May 10',s:'completed',a:1199,m:'📊'},{id:'BK-003',svc:'Plumbing Repair',v:'Kumar',d:'May 8',s:'completed',a:299,m:'💵'},{id:'BK-004',svc:'Fan Install',v:'Patil',d:'May 6',s:'cancelled',a:299,m:'💳'},{id:'BK-005',svc:'Salon — Hair',v:'Glow Studio',d:'May 3',s:'completed',a:799,m:'💳'}];
+  const nb=el('button',{cls:'mb',style:'margin-bottom:12px',onclick:()=>{dpg='nb';renderDash();}});nb.textContent='+ New Booking';
+  const list=el('div',{style:'display:flex;flex-direction:column;gap:10px'});
+  bks.forEach(bk=>{
+    const c=el('div',{cls:'card',style:'padding:0;overflow:hidden'});
+    const strip=bk.s==='completed'?'var(--s)':bk.s==='cancelled'?'var(--e)':bk.s==='in_progress'?'var(--brand)':'var(--w)';
+    const body=el('div',{style:'display:flex'});
+    const sp=el('div',{style:`width:4px;background:${strip};flex-shrink:0`});
+    const bd=el('div',{style:'flex:1;padding:14px 16px'});
+    bd.innerHTML=`<div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:10px"><div><div style="display:flex;align-items:center;gap:6px;margin-bottom:4px"><span style="font-family:monospace;font-size:10px;color:var(--m);background:var(--bg2);padding:2px 6px;border-radius:4px">${bk.id}</span></div><div style="font-size:13px;font-weight:600;color:var(--t)">${bk.svc}</div><div style="font-size:11px;color:var(--m)">${bk.v} · ${bk.d}</div></div><div style="text-align:right"><div style="font-size:16px;font-weight:700;color:var(--t);font-family:'Syne',sans-serif">₹${bk.a}</div><div style="font-size:11px;color:var(--m)">${bk.m}</div></div></div>`;
+    const acts=el('div',{style:'display:flex;align-items:center;gap:7px;border-top:1px solid var(--bd);padding-top:10px'});
+    acts.appendChild(sbdg(bk.s));
+    const sp2=el('div',{style:'margin-left:auto;display:flex;gap:6px'});
+    if(bk.s==='completed')sp2.appendChild(mkbtn('Rate','gb'));
+    sp2.appendChild(mkbtn('View Details →','gb'));
+    acts.appendChild(sp2);bd.appendChild(acts);
+    body.append(sp,bd);c.appendChild(body);list.appendChild(c);
+  });
+  return [nb,list];
+}
+
+function newBk(){
+  const cont=el('div');
+  const steps=['Details','Schedule','Vendor','Payment'];
+  const vendors=[{id:'v1',n:'Amit Shah',b:'CoolAir Services',r:4.9,p:599,t:'Gold'},{id:'v2',n:'Deepak Patil',b:'FrostFix AC',r:4.7,p:549,t:'Silver'},{id:'v3',n:'Ravi Mehta',b:'Arctic Cool',r:4.6,p:499,t:'Bronze',ua:true}];
+  const days=['Today','Tomorrow','Thu 15','Fri 16','Sat 17'];
+  const slots=['8:00 AM','10:00 AM','12:00 PM','2:00 PM','4:00 PM','6:00 PM'];
+  const pays=[{id:'online',l:'Pay Online',d:'UPI, Cards, Net Banking via Razorpay',e:'💳'},{id:'cash',l:'Pay Cash',d:'Pay vendor directly after service',e:'💵'},{id:'emi',l:'Pay via EMI',d:'No-cost EMI available on ₹2,000+',e:'📊'}];
+
+  function redraw(){
+    cont.innerHTML='';
+    if(bdone){
+      cont.innerHTML=`<div style="text-align:center;padding:48px 20px"><div style="font-size:56px;margin-bottom:14px">🎉</div><div style="font-size:24px;font-weight:800;color:var(--t);margin-bottom:8px;font-family:'Syne',sans-serif">Booking Confirmed!</div><div style="font-size:14px;color:var(--m);margin-bottom:6px">AC Service · ${selD} at ${selSl}</div><div style="font-size:13px;color:var(--brand);font-family:monospace;margin-bottom:24px">BK-2025-${Math.floor(Math.random()*900+100)}</div></div>`;
+      const b=mkbtn('View My Bookings','mb',()=>{dpg='bk';renderDash();});cont.querySelector('div').appendChild(b);return;
+    }
+    const sr=el('div',{cls:'steprow'});
+    steps.forEach((s,i)=>{
+      const d2=bstep>i,act=bstep===i;
+      const n=el('div',{cls:'sn'});
+      const c2=el('div',{cls:'sc2'+(d2?' done':act?' act':'')});c2.textContent=d2?'✓':String(i+1);
+      const l2=el('div',{cls:'sl2'+(d2?' done':act?' act':'')});l2.textContent=s;
+      n.append(c2,l2,el('div',{cls:'sline'+(d2?' done':'')}));sr.appendChild(n);
+    });
+    cont.appendChild(sr);
+    const c=card([]);
+    if(bstep===0){
+      c.innerHTML=`<div style="font-size:16px;font-weight:700;color:var(--t);margin-bottom:14px;font-family:'Syne',sans-serif">Service Details</div>`;
+      ['Category: AC Repair & Service','Service: AC Service (1 Ton)'].forEach(t=>{
+        const d=el('div',{style:'margin-bottom:10px'});
+        d.innerHTML=`<div style="font-size:11px;font-weight:600;color:var(--m);margin-bottom:4px">${t.split(':')[0]}</div><select style="width:100%;padding:9px 12px;border:1px solid var(--bd);border-radius:8px;font-size:13px;font-family:inherit;background:var(--bg);color:var(--t)"><option>${t.split(':')[1].trim()}</option></select>`;
+        c.appendChild(d);
+      });
+      c.innerHTML+=`<div style="margin-bottom:10px"><div style="font-size:11px;font-weight:600;color:var(--m);margin-bottom:4px">Address</div><input placeholder="Flat No, Building, Area, Mumbai" style="width:100%;padding:9px 12px;border:1px solid var(--bd);border-radius:8px;font-size:13px;font-family:inherit;box-sizing:border-box"></div>
+        <div style="background:rgba(255,107,53,0.06);border:1px solid rgba(255,107,53,0.2);border-radius:10px;padding:14px;margin-bottom:14px;display:flex;gap:10px">
+          <span style="font-size:28px">❄️</span><div><div style="font-size:13px;font-weight:600;color:var(--t)">AC Service (1 Ton)</div><div style="font-size:11px;color:var(--m);margin-top:3px">Deep clean · Gas check · 90-day warranty</div><div style="font-size:13px;color:var(--brand);font-weight:600;margin-top:4px">Starting ₹599</div></div>
+        </div>`;
+      const b=mkbtn('Continue to Schedule →','mb',()=>{bstep=1;redraw();});b.style.width='100%';c.appendChild(b);
+    } else if(bstep===1){
+      c.innerHTML=`<div style="font-size:16px;font-weight:700;color:var(--t);margin-bottom:14px;font-family:'Syne',sans-serif">Choose Date & Time</div><div style="font-size:11px;font-weight:600;color:var(--m);margin-bottom:7px">Select Date</div>`;
+      const dr=el('div',{style:'display:flex;gap:6px;margin-bottom:16px;flex-wrap:wrap'});
+      days.forEach(d=>{const b=el('div',{cls:'dt'+(selD===d?' on':''),onclick:()=>{selD=d;redraw();}});b.textContent=d;dr.appendChild(b);});c.appendChild(dr);
+      const tl=el('div',{style:'font-size:11px;font-weight:600;color:var(--m);margin-bottom:7px'});tl.textContent='Select Time';c.appendChild(tl);
+      const sg=el('div',{cls:'sg',style:'margin-bottom:14px'});
+      slots.forEach(s=>{const b=el('div',{cls:'slot'+(selSl===s?' on':''),onclick:()=>{selSl=s;redraw();}});b.textContent=s;sg.appendChild(b);});c.appendChild(sg);
+      const nav2=el('div',{style:'display:flex;gap:9px'});
+      nav2.append(mkbtn('← Back','gb',()=>{bstep=0;redraw();}),Object.assign(mkbtn('View Vendors →','mb',()=>{if(selD&&selSl){bstep=2;redraw();}}),{style:`flex:2;opacity:${selD&&selSl?'1':'0.45'}`}));
+      c.appendChild(nav2);
+    } else if(bstep===2){
+      c.innerHTML=`<div style="font-size:16px;font-weight:700;color:var(--t);margin-bottom:14px;font-family:'Syne',sans-serif">Choose Your Vendor</div>`;
+      vendors.forEach(v=>{
+        const vc=el('div',{cls:'vc'+(selV===v.id?' sel':''),style:'opacity:'+(v.ua?'0.45':'1'),onclick:()=>{if(!v.ua){selV=v.id;redraw();}}});
+        vc.innerHTML=`<div style="display:flex;align-items:center;gap:12px"><div style="width:44px;height:44px;border-radius:11px;background:var(--brand);display:flex;align-items:center;justify-content:center;color:#fff;font-size:18px;font-weight:700;flex-shrink:0;font-family:'Syne',sans-serif">${v.n[0]}</div><div style="flex:1"><div style="display:flex;align-items:center;gap:7px"><span style="font-size:14px;font-weight:600;color:var(--t)">${v.n}</span><span style="font-size:10px;padding:2px 8px;border-radius:10px;background:${v.t==='Gold'?'#FEF3C7':'var(--bg2)'};color:${v.t==='Gold'?'#633806':'var(--m)';font-weight:600">${v.t}</span></div><div style="font-size:11px;color:var(--m)">${v.b} · ★ ${v.r}</div></div><div style="text-align:right"><div style="font-size:18px;font-weight:700;color:var(--t);font-family:'Syne',sans-serif">₹${v.p}</div>${selV===v.id?'<div style="color:var(--brand);font-weight:700">✓</div>':''}</div></div>`;
+        c.appendChild(vc);
+      });
+      const nav3=el('div',{style:'display:flex;gap:9px;margin-top:6px'});
+      nav3.append(mkbtn('← Back','gb',()=>{bstep=1;redraw();}),Object.assign(mkbtn('Continue to Payment →','mb',()=>{if(selV){bstep=3;redraw();}}),{style:`flex:2;opacity:${selV?'1':'0.45'}`}));
+      c.appendChild(nav3);
+    } else if(bstep===3){
+      const sv=vendors.find(v=>v.id===selV);
+      c.innerHTML=`<div style="font-size:16px;font-weight:700;color:var(--t);margin-bottom:14px;font-family:'Syne',sans-serif">Review & Pay</div>
+        <div style="background:var(--bg2);border-radius:10px;padding:14px;margin-bottom:14px">
+          ${[['Service','AC Service (1 Ton)'],['Vendor',sv?.n||''],['Date & Time',selD+' at '+selSl],['Address','Andheri West, Mumbai']].map(([k,v])=>`<div style="display:flex;justify-content:space-between;padding:6px 0;border-bottom:1px solid var(--bd);font-size:12px"><span style="color:var(--m)">${k}</span><span style="color:var(--t);font-weight:600">${v}</span></div>`).join('')}
+          <div style="display:flex;justify-content:space-between;padding:8px 0;font-size:14px"><span style="font-weight:700;color:var(--t)">Total</span><span style="font-size:20px;font-weight:800;color:var(--brand);font-family:'Syne',sans-serif">₹${sv?.p||599}</span></div>
+        </div>`;
+      pays.forEach(m=>{
+        const po=el('div',{cls:'po'+(payM===m.id?' on':''),onclick:()=>{payM=m.id;redraw();}});
+        po.innerHTML=`<span style="font-size:22px">${m.e}</span><div style="flex:1"><div style="font-size:13px;font-weight:600;color:var(--t)">${m.l}</div><div style="font-size:11px;color:var(--m)">${m.d}</div></div>`;
+        const pr=el('div',{cls:'pr'+(payM===m.id?' on':'')});po.appendChild(pr);c.appendChild(po);
+      });
+      const nav4=el('div',{style:'display:flex;gap:9px;margin-top:14px'});
+      const cb=mkbtn(`Confirm & Pay ₹${sv?.p||599}`,'mb');cb.style.flex='2';
+      cb.onclick=()=>{cb.textContent='⏳ Confirming...';cb.disabled=true;setTimeout(()=>{bdone=true;redraw();},1500);};
+      nav4.append(mkbtn('← Back','gb',()=>{bstep=2;redraw();}),cb);c.appendChild(nav4);
+    }
+    cont.appendChild(c);
+  }
+  redraw();return [cont];
+}
+
+function cPay(){
+  const g4=el('div',{cls:'g4'});
+  [scard('Total Paid','₹8,450','all time'),scard('Online','₹7,251','via Razorpay'),scard('EMI','₹2,033','no-cost'),scard('Cash','₹299','1 booking')].forEach(x=>g4.appendChild(x));
+  const c=card([secHd('Transaction History')]);
+  [{l:'AC Service (1T)',v:'CoolAir',d:'May 11',m:'💳 UPI',a:'₹599'},{l:'Home Cleaning',v:'Sparkle',d:'May 10',m:'📊 HDFC EMI',a:'₹400/mo'},{l:'Plumbing Repair',v:'Kumar',d:'May 8',m:'💵 Cash',a:'₹299'},{l:'Salon — Hair',v:'Glow Studio',d:'May 3',m:'💳 Card',a:'₹799'},{l:'Pest Control',v:'SafeGuard',d:'Apr 28',m:'💳 UPI',a:'₹1,499'}].forEach(tx=>{
+    const inf=el('div',{style:'flex:1'});inf.innerHTML=`<div style="font-size:13px;font-weight:600;color:var(--t)">${tx.l}</div><div style="font-size:11px;color:var(--m)">${tx.v} · ${tx.d}</div>`;
+    const r=el('div',{style:'text-align:right'});r.innerHTML=`<div style="font-size:13px;font-weight:600;color:var(--t)">${tx.a}</div><div style="font-size:11px;color:var(--m)">${tx.m}</div>`;
+    c.appendChild(brow([inf,r]));
+  });
+  return [g4,c];
+}
+
+function cNot(){
+  const ns=[{t:'Booking Confirmed',b:'AC Service with CoolAir — May 11 at 3:00 PM',tm:'2m ago',u:true,e:'✅'},{t:'Service Completed',b:'Rate your experience with Sparkle Clean',tm:'1h ago',u:true,e:'⭐'},{t:'Payment Successful',b:'₹1,199 paid via HDFC EMI. Ref: rzp_abc456',tm:'1h ago',u:true,e:'💳'},{t:'Vendor on the Way',b:'Amit Shah accepted and is 10 minutes away',tm:'2h ago',u:false,e:'📍'},{t:'Promotional Offer',b:'20% off on your first salon booking. Code: GLOW20',tm:'Yesterday',u:false,e:'🎉'}];
+  const c=card([]);
+  ns.forEach(n=>{
+    const r=el('div',{style:'display:flex;gap:10px;padding:12px 0;border-bottom:1px solid var(--bd);cursor:pointer'});
+    const ic=el('div',{style:'width:36px;height:36px;border-radius:9px;background:var(--bg2);display:flex;align-items:center;justify-content:center;font-size:18px;flex-shrink:0'});ic.textContent=n.e;
+    const inf=el('div',{style:'flex:1'});
+    const tr=el('div',{style:'display:flex;align-items:center;gap:7px;margin-bottom:3px'});
+    const nt=el('div',{style:`font-size:13px;font-weight:${n.u?'600':'400'};color:var(--t)`});nt.textContent=n.t;tr.appendChild(nt);
+    if(n.u){const dot=el('div',{style:'width:7px;height:7px;border-radius:50%;background:var(--brand);flex-shrink:0'});tr.appendChild(dot);}
+    const nb2=el('div',{style:'font-size:12px;color:var(--m)'});nb2.textContent=n.b;
+    const tm=el('div',{style:'font-size:10px;color:var(--h);margin-top:2px'});tm.textContent=n.tm;
+    inf.append(tr,nb2,tm);r.append(ic,inf);c.appendChild(r);
+  });
+  return [c];
+}
+
+function cPro(){
+  const g2=el('div',{cls:'g2'});
+  const left=card([]);
+  left.innerHTML=`<div style="text-align:center;margin-bottom:14px"><div style="width:60px;height:60px;border-radius:50%;background:var(--brand);display:flex;align-items:center;justify-content:center;color:#fff;font-size:20px;font-weight:700;margin:0 auto 8px;font-family:'Syne',sans-serif">RS</div><div style="font-size:15px;font-weight:700;color:var(--t);font-family:'Syne',sans-serif">Rahul Sharma</div><div style="font-size:12px;color:var(--m);margin-top:3px">+91 98765 43210</div></div>`;
+  [['Total Bookings','12'],['Completed','10'],['Total Spent','₹8,450']].forEach(([l,v])=>{const r=el('div',{style:'display:flex;justify-content:space-between;padding:9px 0;border-top:1px solid var(--bd);font-size:13px'});r.innerHTML=`<span style="color:var(--m)">${l}</span><span style="font-weight:600;color:var(--t)">${v}</span>`;left.appendChild(r);});
+  g2.appendChild(left);
+  const right=card([]);
+  right.innerHTML=`<div style="font-size:10px;font-weight:700;color:var(--m);text-transform:uppercase;letter-spacing:1px;margin-bottom:12px">Personal Info</div>`;
+  [['Full Name','Rahul Sharma'],['Email','rahul@example.com'],['Phone','+91 98765 43210'],['Default Area','Andheri West']].forEach(([l,v])=>{
+    const d=el('div',{style:'margin-bottom:10px'});
+    d.innerHTML=`<div style="font-size:11px;font-weight:600;color:var(--m);margin-bottom:4px">${l}</div><input value="${v}" style="width:100%;padding:8px 12px;border:1px solid var(--bd);border-radius:8px;font-size:13px;font-family:inherit;background:var(--bg);color:var(--t)">`;
+    right.appendChild(d);
+  });
+  const sb=mkbtn('Save Profile','mb');sb.style.width='100%';right.appendChild(sb);
+  g2.appendChild(right);return [g2];
+}
+
+function cSet(){
+  const c=card([]);
+  c.innerHTML=`<div style="font-size:10px;font-weight:700;color:var(--m);text-transform:uppercase;letter-spacing:1px;margin-bottom:12px">Notification Preferences</div>`;
+  [['Booking Updates','Confirmations, cancellations, vendor alerts','emi'],['Payment Alerts','Payment receipts, EMI reminders','bnpl'],['WhatsApp Messages','Updates and reminders via WhatsApp','rev'],['Promotional Offers','Discounts, new services, seasonal offers','promo']].forEach(([l,d,k])=>c.appendChild(togRow(l,d,k)));
+  return [c];
+}
+
+function vHome(){
+  const pending=[{id:'BK-001',c:'Rahul Sharma',svc:'AC Service',area:'Andheri West',time:'3:00 PM',amt:599},{id:'BK-002',c:'Priya Patel',svc:'AC Gas Refill',area:'Juhu',time:'5:00 PM',amt:1299}];
+  const today=[{svc:'AC Service 1.5T',c:'Suresh Mehta',t:'11AM',s:'in_progress',a:699},{svc:'AC Install',c:'Nandini Roy',t:'2PM',s:'accepted',a:999},{svc:'AC Service',c:'Kiran Desai',t:'9AM',s:'completed',a:599}];
+  const week=[{v:1798,l:'Mon',c:'var(--bg2)'},{v:599,l:'Tue',c:'var(--bg2)'},{v:2398,l:'Wed',c:'var(--bg2)'},{v:0,l:'Thu',c:'var(--bg2)'},{v:1299,l:'Fri',c:'var(--bg2)'},{v:3297,l:'Sat',c:'#FF6B35'},{v:599,l:'Sun',c:'var(--bg2)'}];
+  const g4=el('div',{cls:'g4'});
+  [scard("Today's Earnings",'₹1,798','2 jobs done'),scard('This Week','₹9,990','↑ 23%'),scard('Wallet Balance','₹8,245','available'),scard('Quality Score','87/100','Gold Tier')].forEach(x=>g4.appendChild(x));
+  const g2=el('div',{cls:'g2'});
+  const pc=el('div',{cls:'card',style:'padding:0'});
+  const phd=el('div',{style:'display:flex;justify-content:space-between;align-items:center;padding:12px 14px;border-bottom:1px solid var(--bd)'});
+  phd.innerHTML=`<div style="display:flex;align-items:center;gap:8px"><span style="font-size:14px;font-weight:700;color:var(--t);font-family:'Syne',sans-serif">Pending Requests</span><span style="background:var(--e);color:#fff;border-radius:50%;width:18px;height:18px;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700">2</span></div><span style="font-size:11px;color:var(--e);font-weight:600">● LIVE</span>`;
+  pc.appendChild(phd);
+  pending.forEach(j=>{
+    const jb=el('div',{style:'padding:12px 14px;border-bottom:1px solid var(--bd)'});
+    jb.innerHTML=`<div style="display:flex;justify-content:space-between;margin-bottom:8px"><div><div style="font-size:13px;font-weight:600;color:var(--t)">${j.c}</div><div style="font-size:11px;color:var(--m)">${j.svc} · ${j.area} · ${j.time}</div></div><div style="text-align:right"><div style="font-size:13px;color:var(--brand);font-weight:600">₹${j.amt}</div><div style="font-size:11px;color:var(--e);font-family:monospace;font-weight:600">⏱ 8:42</div></div></div>`;
+    const btns=el('div',{style:'display:flex;gap:7px'});
+    btns.append(Object.assign(mkbtn('✓ Accept','sb2'),{style:'flex:1'}),Object.assign(mkbtn('✕ Decline','gb'),{style:'flex:1'}));
+    jb.appendChild(btns);pc.appendChild(jb);
+  });
+  g2.appendChild(pc);
+  const wc=card([secHd('Weekly Earnings')]);wc.appendChild(bchart(week));
+  const ws=el('div',{style:'margin-top:10px;padding-top:9px;border-top:1px solid var(--bd)'});
+  ws.innerHTML=`<div style="display:flex;justify-content:space-between;font-size:12px;margin-bottom:3px"><span style="color:var(--m)">Commission (15%)</span><span>₹1,499</span></div><div style="display:flex;justify-content:space-between;font-size:12px"><span style="color:var(--m)">Net earnings</span><span style="color:var(--s);font-weight:600">₹8,491</span></div>`;
+  wc.appendChild(ws);g2.appendChild(wc);
+  const sc2=el('div',{cls:'card',style:'padding:0'});
+  const shd=el('div',{style:'padding:12px 14px;border-bottom:1px solid var(--bd)'});shd.innerHTML=`<div style="font-size:14px;font-weight:700;color:var(--t);font-family:'Syne',sans-serif">Today's Schedule</div>`;sc2.appendChild(shd);
+  today.forEach(j=>{
+    const jr=el('div',{style:'display:flex;align-items:center;gap:10px;padding:10px 14px;border-bottom:1px solid var(--bd)'});
+    jr.innerHTML=`<div style="width:44px;text-align:center;font-size:11px;font-weight:600;color:var(--t);flex-shrink:0">${j.t}</div><div style="width:1px;height:30px;background:var(--bd);flex-shrink:0"></div><div style="flex:1"><div style="font-size:13px;font-weight:600;color:var(--t)">${j.c}</div><div style="font-size:11px;color:var(--m)">${j.svc}</div></div>`;
+    jr.appendChild(sbdg(j.s));
+    const amt=el('div',{style:'font-size:13px;font-weight:600;color:var(--t)'});amt.textContent='₹'+j.a;jr.appendChild(amt);
+    if(j.s==='in_progress'){const b=mkbtn('Complete OTP','mb');b.style.fontSize='11px';jr.appendChild(b);}
+    sc2.appendChild(jr);
+  });
+  return [g4,g2,sc2];
+}
+
+function vBks(){
+  const bks=[{id:'BK-001',c:'Rahul Sharma',svc:'AC Service (1T)',area:'Andheri West',t:'3PM',s:'in_progress',a:599},{id:'BK-002',c:'Priya Patel',svc:'AC Gas Refill',area:'Juhu',t:'5PM',s:'accepted',a:1299},{id:'BK-003',c:'Suresh Mehta',svc:'AC Service 1.5T',area:'Santacruz',t:'11AM',s:'completed',a:699},{id:'BK-004',c:'Nandini Roy',svc:'AC Installation',area:'Andheri East',t:'2PM',s:'pending',a:999}];
+  const list=el('div',{style:'display:flex;flex-direction:column;gap:10px'});
+  bks.forEach(bk=>{
+    const c=card([]);
+    c.innerHTML=`<div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:10px"><div><div style="font-size:14px;font-weight:700;color:var(--t);font-family:'Syne',sans-serif">${bk.svc}</div><div style="font-size:12px;color:var(--m);margin-top:3px">${bk.c} · 📍 ${bk.area} · ${bk.t}</div></div><div style="text-align:right"><div style="font-size:18px;font-weight:800;color:var(--t);font-family:'Syne',sans-serif">₹${bk.a}</div><div style="font-size:11px;color:var(--s)">Net ₹${Math.round(bk.a*0.85)}</div></div></div>`;
+    const acts=el('div',{style:'display:flex;gap:7px;border-top:1px solid var(--bd);padding-top:10px;align-items:center'});
+    if(bk.s==='pending'){acts.append(mkbtn('✓ Accept','sb2'),mkbtn('✕ Decline','gb'));}
+    if(bk.s==='accepted'){acts.appendChild(mkbtn('Mark In Progress','mb'));}
+    if(bk.s==='in_progress'){acts.appendChild(mkbtn('Complete with OTP 🔐','sb2'));}
+    acts.appendChild(Object.assign(sbdg(bk.s),{style:'margin-left:auto'}));
+    c.appendChild(acts);list.appendChild(c);
+  });
+  return [list];
+}
+
+function vEarn(){
+  const g4=el('div',{cls:'g4'});
+  [scard('Net This Week','₹8,491','13 bookings'),scard('Gross Revenue','₹9,990','before commission'),scard('Commission','₹1,499','15% platform fee',false),scard('This Month Net','₹32,895','↑ 12%')].forEach(x=>g4.appendChild(x));
+  const cc=card([secHd('Weekly Earnings')]);
+  cc.appendChild(bchart([{v:1798,l:'Mon'},{v:599,l:'Tue'},{v:2398,l:'Wed'},{v:0,l:'Thu'},{v:1299,l:'Fri'},{v:3297,l:'Sat',c:'#FF6B35'},{v:599,l:'Sun'}]));
+  const bc2=card([secHd('Breakdown')]);
+  [{bk:'BK-001',svc:'AC Service',c:'Rahul S.',d:'May 11',g:599,cm:90,n:509},{bk:'BK-003',svc:'AC 1.5T',c:'Suresh M.',d:'May 11',g:699,cm:105,n:594},{bk:'BK-007',svc:'AC Gas',c:'Priya P.',d:'May 11',g:1299,cm:195,n:1104}].forEach(tx=>{
+    const r=el('div',{style:'display:flex;align-items:center;gap:9px;padding:9px 0;border-bottom:1px solid var(--bd);font-size:12px'});
+    r.innerHTML=`<span style="font-family:monospace;color:var(--m);font-size:10px">${tx.bk}</span><span style="flex:1;color:var(--t);font-weight:600">${tx.svc}</span><span style="color:var(--m)">${tx.d}</span><span style="color:var(--t);font-weight:600">₹${tx.g}</span><span style="color:var(--e)">-₹${tx.cm}</span><span style="color:var(--s);font-weight:600">₹${tx.n}</span>`;
+    bc2.appendChild(r);
+  });
+  return [g4,cc,bc2];
+}
+
+function vWal(){
+  const wc=el('div',{cls:'wbg'});
+  wc.innerHTML=`<div style="color:rgba(255,255,255,0.5);font-size:12px;margin-bottom:5px">Available Balance</div><div style="font-size:32px;font-weight:800;letter-spacing:-1px;margin-bottom:4px;font-family:'Syne',sans-serif">₹8,245</div><div style="color:rgba(255,255,255,0.35);font-size:11px;margin-bottom:16px">HDFC Bank •••• 8892 · IMPS</div><div style="display:flex;gap:10px"><button class="mb" style="font-size:12px">Withdraw Funds</button><button class="gb" style="font-size:12px;background:rgba(255,255,255,0.1);color:#fff;border-color:rgba(255,255,255,0.2)">Bank Details</button></div>`;
+  const g3=el('div',{cls:'g3'});
+  [scard('Total Earned','₹48,920','all time'),scard('This Month','₹9,990','13 bookings'),scard('Pending Dues','None','all clear ✓')].forEach(x=>g3.appendChild(x));
+  const tc=card([secHd('Transaction History')]);
+  [{ic:'↓',l:'Payment credited',d:'BK-001 · Rahul Sharma',a:'+₹509',t:'Today 4:30PM',c:'var(--s)'},{ic:'↑',l:'Commission deducted',d:'15% on ₹599',a:'-₹90',t:'Today 4:30PM',c:'var(--e)'},{ic:'↓',l:'Payment credited',d:'BK-003 · Suresh Mehta',a:'+₹594',t:'Today 12:15PM',c:'var(--s)'},{ic:'⇡',l:'Withdrawal sent',d:'HDFC Bank •••• 8892',a:'-₹5,000',t:'May 10, 9AM',c:'var(--m)'}].forEach(tx=>{
+    const ic=el('div',{style:`width:32px;height:32px;border-radius:8px;background:${tx.c}18;display:flex;align-items:center;justify-content:center;font-size:15px;color:${tx.c};font-weight:700;flex-shrink:0`});ic.textContent=tx.ic;
+    const inf=el('div',{style:'flex:1'});inf.innerHTML=`<div style="font-size:13px;font-weight:600;color:var(--t)">${tx.l}</div><div style="font-size:11px;color:var(--m)">${tx.d}</div>`;
+    const r2=el('div',{style:'text-align:right'});r2.innerHTML=`<div style="font-size:12px;font-weight:600;color:${tx.c}">${tx.a}</div><div style="font-size:10px;color:var(--m)">${tx.t}</div>`;
+    tc.appendChild(brow([ic,inf,r2]));
+  });
+  return [wc,g3,tc];
+}
+
+function vAv(){
+  const days=['Monday','Tuesday','Wednesday','Thursday','Friday','Saturday','Sunday'];
+  const slots=['8 AM','10 AM','12 PM','2 PM','4 PM','6 PM'];
+  const active2={Monday:true,Tuesday:true,Wednesday:true,Thursday:false,Friday:true,Saturday:true,Sunday:true};
+  const avS={Monday:['9AM','10AM','2PM'],Tuesday:['10AM','2PM'],Wednesday:['9AM','10AM'],Thursday:[],Friday:['10AM','2PM','4PM'],Saturday:['8AM','9AM','10AM','11AM'],Sunday:['10AM']};
+  const cont=el('div',{style:'display:flex;flex-direction:column;gap:10px'});
+  days.forEach(day=>{
+    const c=card([],{style:'opacity:'+(active2[day]?'1':'0.55')});
+    const hd2=el('div',{style:'display:flex;align-items:center;justify-content:space-between;margin-bottom:'+(active2[day]?'12px':'0')});
+    const hl=el('div',{style:'display:flex;align-items:center;gap:10px'});
+    const tg2=el('div',{cls:'tg',style:`background:${active2[day]?'var(--s)':'var(--bd)'}`,onclick:function(){active2[day]=!active2[day];c.style.opacity=active2[day]?'1':'0.55';this.style.background=active2[day]?'var(--s)':'var(--bd)';this.querySelector('.tk').style.left=active2[day]?'19px':'3px';}});
+    tg2.appendChild(el('div',{cls:'tk',style:`left:${active2[day]?'19px':'3px'}`}));
+    const dl=el('span',{style:'font-size:13px;font-weight:600;color:var(--t)'});dl.textContent=day;
+    const cnt=el('span',{cls:'bdg '+(active2[day]?'bds':'bdg2')});cnt.textContent=(avS[day]||[]).length+' slots open';
+    hl.append(tg2,dl,cnt);hd2.appendChild(hl);c.appendChild(hd2);
+    if(active2[day]){
+      const sg=el('div',{cls:'sg'});
+      slots.forEach(s=>{const b=el('div',{cls:'slot '+((avS[day]||[]).includes(s.replace(':','').replace(' ',''))?'on':'')});b.textContent=s;b.onclick=()=>{b.classList.toggle('on');};sg.appendChild(b);});
+      c.appendChild(sg);
+    }
+    cont.appendChild(c);
+  });
+  const sb=mkbtn('💾 Save Availability','mb');sb.style.cssText='width:100%;margin-top:6px';
+  return [cont,sb];
+}
+
+function vKyc(){
+  const docs=[{l:'Aadhaar Card',s:'verified',d:'Jan 12, 2024'},{l:'PAN Card',s:'verified',d:'Jan 12, 2024'},{l:'Profile Photo',s:'verified',d:'Jan 12, 2024'},{l:'Service Certificate',s:'pending',d:null}];
+  const c=card([secHd('KYC Documents')]);
+  docs.forEach(doc=>{
+    const r=el('div',{style:'display:flex;align-items:center;justify-content:space-between;padding:12px 0;border-bottom:1px solid var(--bd)'});
+    const left=el('div',{style:'display:flex;align-items:center;gap:10px'});
+    const ic=el('div',{style:`width:36px;height:36px;border-radius:9px;background:${doc.s==='verified'?'rgba(16,185,129,0.1)':'rgba(245,158,11,0.1)'};display:flex;align-items:center;justify-content:center;font-size:18px`});ic.textContent=doc.s==='verified'?'✅':'📄';
+    const inf=el('div');inf.innerHTML=`<div style="font-size:13px;font-weight:600;color:var(--t)">${doc.l}</div><div style="font-size:11px;color:var(--m)">${doc.d||'Not uploaded yet'}</div>`;
+    left.append(ic,inf);r.appendChild(left);
+    const right=el('div',{style:'display:flex;align-items:center;gap:8px'});
+    right.appendChild(bdg(doc.s==='verified'?'✓ Verified':'Upload Required',doc.s==='verified'?'s':'w'));
+    if(doc.s!=='verified')right.appendChild(mkbtn('Upload','mb'));
+    r.appendChild(right);c.appendChild(r);
+  });
+  return [c];
+}
+
+function aHome(){
+  const g4=el('div',{cls:'g4'});
+  [scard('Revenue Today','₹48,590','+18% vs yesterday'),scard('Active Bookings','23','4 in progress'),scard('New Vendors','7','this week'),scard('KYC Pending','3','needs review',false)].forEach(x=>g4.appendChild(x));
+  const g2=el('div',{cls:'g2',style:'grid-template-columns:3fr 2fr'});
+  const cc=card([secHd('Monthly Revenue')]);
+  cc.appendChild(bchart([{v:42,l:'Jan'},{v:68,l:'Feb'},{v:91,l:'Mar'},{v:75,l:'Apr'},{v:115,l:'May',c:'#FF6B35'}]));
+  g2.appendChild(cc);
+  const ss=el('div',{style:'display:flex;flex-direction:column;gap:9px'});
+  [{l:'Total Customers',v:'4,821',c:'var(--i)'},{l:'Approved Vendors',v:'118',c:'var(--s)'},{l:'Completion Rate',v:'96.2%',c:'var(--brand)'},{l:'Avg Response Time',v:'4.8 min',c:'var(--p)'}].forEach(s=>{
+    const sc3=el('div',{cls:'sc',style:`border-left:3px solid ${s.c};border-radius:0 10px 10px 0`});
+    sc3.innerHTML=`<div class="scl">${s.l}</div><div class="scv" style="font-size:18px">${s.v}</div>`;ss.appendChild(sc3);
+  });
+  g2.appendChild(ss);
+  const bc2=card([secHd('Recent Bookings',()=>{dpg='bk';renderDash();})]);
+  [{id:'BK-001',c:'Rahul Sharma',v:'CoolAir Services',s:'in_progress',a:599},{id:'BK-002',c:'Priya Patel',v:'Sparkle Clean',s:'completed',a:1199},{id:'BK-003',c:'Suresh Mehta',v:'Kumar Plumbing',s:'accepted',a:399},{id:'BK-004',c:'Anita Roy',v:'Patil Electricals',s:'pending',a:299}].forEach(bk=>{
+    const inf=el('div',{style:'flex:1'});inf.innerHTML=`<div style="font-size:12px;font-weight:600;color:var(--t)">${bk.c} → ${bk.v}</div><div style="font-family:monospace;font-size:10px;color:var(--m)">${bk.id}</div>`;
+    const amt=el('div',{style:'font-size:13px;font-weight:600;color:var(--t)'});amt.textContent='₹'+bk.a;
+    bc2.appendChild(brow([inf,sbdg(bk.s),amt]));
+  });
+  return [g4,g2,bc2];
+}
+
+function aBks(){
+  const bks=[{id:'BK-001',c:'Rahul Sharma',v:'CoolAir',svc:'AC Service',a:599,s:'in_progress'},{id:'BK-002',c:'Priya Patel',v:'Sparkle',svc:'Home Cleaning',a:1199,s:'completed'},{id:'BK-003',c:'Suresh Mehta',v:'Kumar',svc:'Plumbing',a:399,s:'accepted'},{id:'BK-004',c:'Anita Roy',v:'Patil Elec',svc:'Fan Install',a:299,s:'pending'},{id:'BK-005',c:'Kiran Desai',v:'Shine Auto',svc:'Car Detailing',a:2499,s:'cancelled'}];
+  const c=el('div',{cls:'card',style:'padding:0;overflow:hidden'});
+  const th=el('div',{style:'display:grid;grid-template-columns:0.9fr 1fr 0.9fr 70px 90px 70px;gap:8px;padding:10px 14px;background:var(--bg2);border-bottom:1px solid var(--bd)'});
+  ['Booking ID','Customer','Service','Amount','Status','Actions'].forEach(h=>{const t=el('div',{style:'font-size:10px;font-weight:700;color:var(--m);text-transform:uppercase;letter-spacing:0.8px'});t.textContent=h;th.appendChild(t);});c.appendChild(th);
+  bks.forEach(bk=>{
+    const r=el('div',{style:'display:grid;grid-template-columns:0.9fr 1fr 0.9fr 70px 90px 70px;gap:8px;padding:11px 14px;border-bottom:1px solid var(--bd);align-items:center'});
+    r.innerHTML=`<div style="font-family:monospace;font-size:10px;color:var(--m)">${bk.id}</div><div style="font-size:12px;font-weight:600;color:var(--t);overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${bk.c}</div><div style="font-size:11px;color:var(--m);overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${bk.svc}</div><div style="font-size:13px;font-weight:600;color:var(--t)">₹${bk.a}</div>`;
+    const sd=el('div');sd.appendChild(sbdg(bk.s));r.appendChild(sd);
+    const bd2=el('div');bd2.appendChild(mkbtn('View','gb'));r.appendChild(bd2);
+    c.appendChild(r);
+  });
+  return [c];
+}
+
+function aVnd(){
+  const vs=[{n:'Amit Shah',b:'CoolAir Services',s:'approved',r:4.9,j:847,q:92},{n:'Sunita Verma',b:'Sparkle Clean',s:'approved',r:4.8,j:423,q:88},{n:'Rajesh Kumar',b:'Kumar Electricals',s:'pending_kyc',r:0,j:0,q:0},{n:'Meena Sharma',b:'Meena Salon',s:'pending_kyc',r:0,j:0,q:0},{n:'Dinesh Patil',b:'Patil Plumbing',s:'suspended',r:3.2,j:89,q:38}];
+  const g4=el('div',{cls:'g4'});
+  [scard('Total Vendors','5','all vendors'),scard('Approved','2','active',true),scard('KYC Pending','2','review needed',false),scard('Suspended','1','dues exceeded',false)].forEach(x=>g4.appendChild(x));
+  const c=el('div',{cls:'card',style:'padding:0;overflow:hidden'});
+  const th=el('div',{style:'display:grid;grid-template-columns:1.2fr 0.8fr 0.6fr 50px 0.9fr;gap:8px;padding:10px 14px;background:var(--bg2);border-bottom:1px solid var(--bd)'});
+  ['Vendor','Status','Rating','Jobs','Actions'].forEach(h=>{const t=el('div',{style:'font-size:10px;font-weight:700;color:var(--m);text-transform:uppercase;letter-spacing:0.8px'});t.textContent=h;th.appendChild(t);});c.appendChild(th);
+  vs.forEach(v=>{
+    const r=el('div',{style:'display:grid;grid-template-columns:1.2fr 0.8fr 0.6fr 50px 0.9fr;gap:8px;padding:11px 14px;border-bottom:1px solid var(--bd);align-items:center'});
+    r.innerHTML=`<div><div style="font-size:13px;font-weight:600;color:var(--t)">${v.n}</div><div style="font-size:11px;color:var(--m)">${v.b}</div></div>`;
+    const sd=el('div');sd.appendChild(sbdg(v.s));r.appendChild(sd);
+    r.innerHTML+=`<div style="font-size:12px;color:${v.r>0?'var(--w)':'var(--h)'};font-weight:600">${v.r>0?'★ '+v.r:'—'}</div><div style="font-size:12px;color:var(--t)">${v.j||'—'}</div>`;
+    const acts=el('div',{style:'display:flex;gap:5px;flex-wrap:wrap'});
+    if(v.s==='pending_kyc')acts.appendChild(mkbtn('Approve','sb2'));
+    if(v.s==='approved')acts.appendChild(mkbtn('Suspend','gb'));
+    acts.appendChild(mkbtn('Details','gb'));r.appendChild(acts);c.appendChild(r);
+  });
+  return [g4,c];
+}
+
+function aAna(){
+  const g4=el('div',{cls:'g4'});
+  [scard('Total GMV','₹3.91L','+24% vs prior'),scard('Commission','₹58,650','15% of GMV'),scard('Total Bookings','2,196','+18% vs prior'),scard('Avg Booking Value','₹847','steady growth')].forEach(x=>g4.appendChild(x));
+  const g2=el('div',{cls:'g2'});
+  const mc=card([secHd('Monthly Revenue Trend')]);
+  mc.appendChild(bchart([{v:42,l:'Jan'},{v:68,l:'Feb'},{v:91,l:'Mar'},{v:75,l:'Apr'},{v:115,l:'May',c:'#FF6B35'}]));
+  g2.appendChild(mc);
+  const cc=card([secHd('Top Categories')]);
+  [{n:'AC Repair',p:28},{n:'Home Cleaning',p:21},{n:'Electrical',p:17},{n:'Plumbing',p:15},{n:'Salon & Beauty',p:13}].forEach(c=>{
+    const r=el('div',{style:'margin-bottom:10px'});
+    r.innerHTML=`<div style="display:flex;justify-content:space-between;font-size:12px;margin-bottom:4px"><span style="color:var(--t);font-weight:600">${c.n}</span><span style="color:var(--m)">${c.p}%</span></div>`;
+    const pg=el('div',{cls:'pg3'});pg.appendChild(el('div',{cls:'pgf',style:`width:${Math.round(c.p/28*100)}%;background:var(--brand)`}));r.appendChild(pg);cc.appendChild(r);
+  });
+  g2.appendChild(cc);return [g4,g2];
+}
+
+function aCom(){
+  const g4=el('div',{cls:'g4'});
+  [scard('Commission/Week','₹1,499','15% avg rate'),scard('Next Payout','₹87,240','Monday 9AM'),scard('Pending Dues','₹3,200','4 vendors',false),scard('Auto-suspended','1','dues > ₹5K',false)].forEach(x=>g4.appendChild(x));
+  const cats=[{n:'AC Repair',r:15},{n:'Home Cleaning',r:15},{n:'Electrical',r:12},{n:'Plumbing',r:12},{n:'Salon & Beauty',r:18},{n:'Car Wash',r:15}];
+  const c=card([secHd('Per-Category Commission Rates')]);
+  cats.forEach(ct=>{
+    const r=el('div',{style:'display:flex;align-items:center;gap:12px;padding:10px;border-radius:9px;border:1px solid var(--bd);margin-bottom:7px;background:var(--bg2)'});
+    const l=el('div',{style:'flex:1;font-size:13px;font-weight:600;color:var(--t)'});l.textContent=ct.n;r.appendChild(l);
+    const inp=el('input',{type:'number',value:String(ct.r),style:'width:52px;padding:7px 9px;border:1px solid var(--bd);border-radius:7px;font-size:14px;font-weight:700;text-align:center;font-family:inherit;background:var(--bg);color:var(--t)'});
+    const pct=el('span',{style:'font-size:13px;color:var(--m);font-weight:600'});pct.textContent='%';
+    r.append(inp,pct);c.appendChild(r);
+  });
+  const sb=mkbtn('💾 Save Commission Config','mb');sb.style.cssText='margin-top:10px;width:100%';c.appendChild(sb);
+  return [g4,c];
+}
+
+function aSec(){
+  const evts=[{t:'Velocity Abuse',s:88,en:'+91 98111 00001',sv:'critical',tm:'14m',d:'12 OTP requests in 10 min'},{t:'Fake Booking',s:76,en:'BK-2025-099',sv:'high',tm:'1h',d:'OTP entered in <2 minutes'},{t:'Cash Evasion',s:72,en:'Vendor-ABC',sv:'high',tm:'2h',d:'90% cash bookings pattern'},{t:'Multi-login',s:65,en:'+91 87600 11111',sv:'medium',tm:'3h',d:'4 devices in 30 minutes'}];
+  const g4=el('div',{cls:'g4'});
+  [scard('Critical Alerts','2','action required',false),scard('Auto-blocked','3','last 24h',false),scard('Fraud Events','6','all severities',false),scard('Prevented','₹18,400','this week')].forEach(x=>g4.appendChild(x));
+  const c=card([secHd('Recent Fraud Events')]);
+  evts.forEach(e=>{
+    const sc2=e.sv==='critical'?'var(--e)':e.sv==='high'?'#F97316':'var(--w)';
+    const r=el('div',{style:'display:flex;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid var(--bd)'});
+    const sc3=el('div',{style:`width:38px;height:38px;border-radius:50%;border:2px solid ${sc2};display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;color:${sc2};flex-shrink:0`});sc3.textContent=String(e.s);
+    const inf=el('div',{style:'flex:1'});
+    inf.innerHTML=`<div style="display:flex;align-items:center;gap:6px;margin-bottom:3px"><span style="font-size:13px;font-weight:600;color:var(--t)">${e.t}</span><span class="bdg" style="background:${sc2}18;color:${sc2};font-size:10px">${e.sv.toUpperCase()}</span></div><div style="font-size:11px;color:var(--m)">${e.d} · ${e.en} · ${e.tm} ago</div>`;
+    const acts=el('div',{style:'display:flex;gap:6px;flex-shrink:0'});
+    if(e.s>=75){const b=el('span',{cls:'bdg bde',style:'font-size:10px'});b.textContent='Auto-blocked';acts.appendChild(b);}
+    else acts.appendChild(mkbtn('Block Now','gb'));
+    r.append(sc3,inf,acts);c.appendChild(r);
+  });
+  return [g4,c];
+}
+
+function aKyc(){
+  const pnd=[{n:'Rajesh Kumar',b:'Kumar Electricals',t:'2h ago',docs:{a:true,p:true,bk:true,ph:true}},{n:'Meena Sharma',b:'Meena Salon',t:'5h ago',docs:{a:true,p:true,bk:false,ph:true}},{n:'Dinesh Naik',b:'Naik Pest Control',t:'1d ago',docs:{a:true,p:true,bk:true,ph:false}}];
+  const cont=el('div',{style:'display:flex;flex-direction:column;gap:12px'});
+  pnd.forEach(v=>{
+    const c=card([]);
+    const hd2=el('div',{style:'display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:12px'});
+    const inf=el('div');inf.innerHTML=`<div style="font-size:15px;font-weight:700;color:var(--t);font-family:'Syne',sans-serif">${v.n}</div><div style="font-size:12px;color:var(--m)">${v.b} · Submitted ${v.t}</div>`;
+    hd2.append(inf,bdg('KYC Pending','w'));c.appendChild(hd2);
+    const dg=el('div',{style:'display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:12px'});
+    [{k:'a',l:'Aadhaar'},{k:'p',l:'PAN'},{k:'bk',l:'Bank'},{k:'ph',l:'Photo'}].forEach(d=>{
+      const dc=el('div',{style:`padding:10px;border-radius:8px;border:1px solid ${v.docs[d.k]?'rgba(16,185,129,0.3)':'rgba(239,68,68,0.3)'};background:${v.docs[d.k]?'rgba(16,185,129,0.05)':'rgba(239,68,68,0.05)'};text-align:center`});
+      dc.innerHTML=`<div style="font-size:18px;margin-bottom:3px">${v.docs[d.k]?'✅':'❌'}</div><div style="font-size:10px;color:var(--m)">${d.l}</div>`;
+      dg.appendChild(dc);
+    });
+    c.appendChild(dg);
+    const acts=el('div',{style:'display:flex;gap:8px'});
+    if(Object.values(v.docs).every(Boolean))acts.appendChild(mkbtn('✓ Approve KYC','sb2'));
+    acts.append(mkbtn('✕ Reject','db'),mkbtn('View Details','gb'));
+    c.appendChild(acts);cont.appendChild(c);
+  });
+  return [cont];
+}
+
+function aSet(){
+  const c=card([]);
+  c.innerHTML=`<div style="font-size:10px;font-weight:700;color:var(--m);text-transform:uppercase;letter-spacing:1px;margin-bottom:14px">Brand & Contact</div>`;
+  [['Brand Name','ServiceMitra'],['Support Email','Service1Mitra@gmail.com'],['Phone','+91 9762820556']].forEach(([l,v])=>{
+    const d=el('div',{style:'margin-bottom:10px'});
+    d.innerHTML=`<div style="font-size:11px;font-weight:600;color:var(--m);margin-bottom:4px">${l}</div><input value="${v}" style="width:100%;padding:9px 12px;border:1px solid var(--bd);border-radius:8px;font-size:13px;font-family:inherit;background:var(--bg);color:var(--t)">`;
+    c.appendChild(d);
+  });
+  const div=el('div',{style:'height:1px;background:var(--bd);margin:14px 0'});c.appendChild(div);
+  c.innerHTML+=`<div style="font-size:10px;font-weight:700;color:var(--m);text-transform:uppercase;letter-spacing:1px;margin-bottom:12px">Feature Flags</div>`;
+  [['EMI Payments','Allow no-cost EMI on orders ₹2,000+','emi'],['BNPL Support','Simpl, LazyPay, ZestMoney','bnpl'],['Review System','Allow customers to leave reviews','rev'],['Promotional Offers','Discounts and notifications','promo'],['Auto-approve Vendors','Skip manual KYC (not recommended)','auto']].forEach(([l,d,k])=>c.appendChild(togRow(l,d,k)));
+  const sb=mkbtn('💾 Save Settings','mb');sb.style.cssText='margin-top:14px;width:100%';c.appendChild(sb);
+  return [c];
+}
+
+function generic(){
+  const d=el('div',{style:'text-align:center;padding:48px 20px'});
+  d.innerHTML=`<div style="font-size:48px;margin-bottom:14px">📄</div><div style="font-size:20px;font-weight:700;color:var(--t);margin-bottom:6px;font-family:'Syne',sans-serif">${TITLES[dpg]||dpg}</div><div style="font-size:13px;color:var(--m);margin-bottom:20px">Full page available in the code files</div>`;
+  d.appendChild(mkbtn('← Back to Dashboard','mb',()=>{dpg='home';renderDash();}));return [d];
+}
+
+function buildHomeCats(){
+  const cg=document.getElementById('hcats');if(!cg)return;cg.innerHTML='';
+  CATS.forEach(c=>{
+    const card=el('div',{cls:'ccard',onclick:()=>go('services')});
+    card.innerHTML=`<div class="cicon">${c.e}</div><div class="cname">${c.n}</div><div class="ccnt">${c.c}+ vendors</div>`;
+    cg.appendChild(card);
+  });
+}
+
+let activeCat2='all';
+function buildSvcPage(){
+  const cf=document.getElementById('catfilter');if(!cf)return;cf.innerHTML='';
+  [['All','all'],...CATS.map(c=>[c.n,c.k])].forEach(([name,key])=>{
+    const chip=el('div',{cls:'chip'+(activeCat2===key?' on':''),onclick:()=>{activeCat2=key;filterSvcs();updateChips();}});chip.textContent=name;cf.appendChild(chip);
+  });
+  filterSvcs();
+}
+function updateChips(){
+  const cf=document.getElementById('catfilter');if(!cf)return;
+  const keys=['all',...CATS.map(c=>c.k)];
+  cf.querySelectorAll('.chip').forEach((chip,i)=>{chip.classList.toggle('on',activeCat2===keys[i]);});
+}
+function filterSvcs(){
+  const q=(document.getElementById('svq')?.value||'').toLowerCase();
+  const filtered=SVCS.filter(s=>(activeCat2==='all'||s.k===activeCat2)&&(!q||s.n.toLowerCase().includes(q)));
+  const sg=document.getElementById('svgrid');const sc2=document.getElementById('svcount');
+  if(sc2)sc2.textContent=filtered.length+' service'+(filtered.length!==1?'s':')+' found';
+  if(!sg)return;sg.innerHTML='';
+  filtered.forEach(s=>{
+    const c=el('div',{cls:'svcard',onclick:()=>dash('customer')});
+    c.innerHTML=`<div style="font-size:28px;margin-bottom:10px">${s.e}</div><div style="font-size:14px;font-weight:700;color:var(--t);margin-bottom:4px;font-family:'Syne',sans-serif">${s.n}</div><div style="font-size:11px;color:var(--m);margin-bottom:10px">${s.v}+ vendors · ${s.d}</div><div style="display:flex;align-items:center;justify-content:space-between"><span style="font-size:17px;font-weight:800;color:var(--brand);font-family:'Syne',sans-serif">from ₹${s.p}</span><span style="font-size:12px;color:var(--w);font-weight:600">★ ${s.r}</span></div>`;
+    sg.appendChild(c);
+  });
+}
+
+buildHomeCats();
+document.getElementById('svq')?.addEventListener('input',filterSvcs);
+</script>
+</body>
+</html>
